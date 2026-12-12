@@ -1,0 +1,6 @@
+{
+  "name": "Style With Rayan",
+  "description": "Luxury fashion boutique storefront, shopping bag, and mobile-first owner product management dashboard — Your Style. Your Choice.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

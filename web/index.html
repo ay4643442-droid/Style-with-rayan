@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>STYLE WITH RAYAN — Your Style. Your Choice.</title>
+  <meta name="description" content="STYLE WITH RAYAN — Curated luxury fashion boutique. Your Style. Your Choice." />
+  <link rel="icon" type="image/jpeg" href="assets/monogram.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Brand Header -->
+    <header class="brand-header">
+      <div class="header-inner">
+        <div class="brand-lockup" onclick="window.swrApp.switchTab('store')">
+          <img src="assets/monogram.jpg" alt="SR Monogram" class="brand-monogram" />
+          <div>
+            <h1 class="brand-title">STYLE WITH RAYAN</h1>
+            <p class="brand-tagline" id="header-subtitle">Your Style. Your Choice.</p>
+          </div>
+        </div>
+
+        <nav class="desktop-nav" aria-label="Main navigation">
+          <button class="nav-pill active" data-tab="store" onclick="window.swrApp.switchTab('store')">Boutique</button>
+          <button class="nav-pill" data-tab="bag" onclick="window.swrApp.switchTab('bag')">
+            Bag <span class="badge-count" id="desktop-bag-count">0</span>
+          </button>
+          <button class="nav-pill" data-tab="admin" onclick="window.swrApp.switchTab('admin')">Admin</button>
+        </nav>
+
+        <button class="header-bag-btn" onclick="window.swrApp.switchTab('bag')" aria-label="Open Shopping Bag">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="bag-dot" id="header-bag-count" hidden>0</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+      <!-- BOUTIQUE STOREFRONT VIEW -->
+      <section id="view-store" class="view-section active">
+        <div class="hero-banner">
+          <img src="assets/hero_atelier.jpg" alt="STYLE WITH RAYAN Autumn Winter Capsule" class="hero-image" />
+          <div class="hero-scrim"></div>
+          <div class="hero-content">
+            <span class="hero-eyebrow">AUTUMN / WINTER CAPSULE</span>
+            <h2 class="hero-heading">Effortless Tailoring &amp; Timeless Form</h2>
+            <button class="hero-cta" onclick="document.getElementById('catalog-controls').scrollIntoView({ behavior: 'smooth' })">
+              Explore Collection
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="catalog-controls" class="controls-section">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="store-search" placeholder="Search garments, fabrics, colors…" aria-label="Search garments" />
+          </div>
+
+          <div class="chip-row" id="store-filter-chips"></div>
+        </div>
+
+        <div class="catalog-meta">
+          <span class="meta-label" id="store-category-title">CURATED COLLECTION</span>
+          <span class="meta-count" id="store-piece-count">0 pieces</span>
+        </div>
+
+        <div class="product-grid" id="store-product-grid"></div>
+      </section>
+
+      <!-- SHOPPING BAG VIEW -->
+      <section id="view-bag" class="view-section">
+        <div class="page-head">
+          <div>
+            <h2 class="page-title">Shopping Bag</h2>
+            <p class="page-subtitle" id="bag-reserved-count">0 items reserved</p>
+          </div>
+          <span class="brand-micro">STYLE WITH RAYAN</span>
+        </div>
+
+        <div id="bag-content"></div>
+
+        <div id="orders-history-section" class="orders-section" hidden>
+          <h3 class="section-eyebrow">RECENT BOUTIQUE ORDERS</h3>
+          <div id="orders-history-list" class="orders-list"></div>
+        </div>
+      </section>
+
+      <!-- OWNER ADMIN DASHBOARD VIEW -->
+      <section id="view-admin" class="view-section">
+        <div class="page-head admin-head">
+          <div>
+            <h2 class="page-title">Atelier Studio</h2>
+            <p class="page-subtitle">Owner Product Management &bull; STYLE WITH RAYAN</p>
+          </div>
+          <button class="btn-primary" onclick="window.swrApp.openEditor()">+ Add Product</button>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric-card">
+            <span class="metric-value" id="metric-total">0</span>
+            <span class="metric-label">Total Pieces</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value text-emerald" id="metric-available">0</span>
+            <span class="metric-label">Available</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-value text-burgundy" id="metric-soldout">0</span>
+            <span class="metric-label">Sold Out</span>
+          </div>
+        </div>
+
+        <div class="search-box admin-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="admin-search" placeholder="Filter inventory by name or category…" aria-label="Filter inventory" />
+        </div>
+
+        <div id="admin-product-list" class="admin-list"></div>
+      </section>
+    </main>
+
+    <!-- Brand Footer -->
+    <footer class="brand-footer">
+      <div class="footer-brand">STYLE WITH RAYAN</div>
+      <div class="footer-tagline">Your Style. Your Choice.</div>
+      <div class="footer-divider"></div>
+      <div class="footer-sub">CURATED LUXURY ATELIER</div>
+    </footer>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+      <button class="mobile-nav-btn active" data-tab="store" onclick="window.swrApp.switchTab('store')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        </svg>
+        <span>Boutique</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="bag" onclick="window.swrApp.switchTab('bag')">
+        <span class="nav-icon-wrap">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <path d="M16 10a4 4 0 0 1-8 0"></path>
+          </svg>
+          <span class="mobile-badge" id="mobile-bag-count" hidden>0</span>
+        </span>
+        <span>Bag</span>
+      </button>
+      <button class="mobile-nav-btn" data-tab="admin" onclick="window.swrApp.switchTab('admin')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Admin</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- PRODUCT DETAIL MODAL -->
+  <div id="detail-modal" class="modal-backdrop" hidden>
+    <div class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button class="modal-close" onclick="window.swrApp.closeDetail()" aria-label="Close product details">&times;</button>
+      <div id="detail-body"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCT EDITOR MODAL (ADMIN) -->
+  <div id="editor-modal" class="modal-backdrop" hidden>
+    <div class="modal-sheet editor-sheet" role="dialog" aria-modal="true" aria-labelledby="editor-heading">
+      <div class="editor-topbar">
+        <div>
+          <h2 id="editor-heading">Add Product</h2>
+          <span class="brand-micro">STYLE WITH RAYAN</span>
+        </div>
+        <button class="modal-close inline-close" onclick="window.swrApp.closeEditor()" aria-label="Close editor">&times;</button>
+      </div>
+
+      <form id="product-editor-form" class="editor-form">
+        <div class="form-group">
+          <label class="field-label">Product Photos (<span id="editor-photo-count">0</span>)</label>
+          <p class="field-hint">Upload multiple photos directly from your phone gallery</p>
+          <div id="editor-photo-strip" class="photo-strip"></div>
+          <label class="upload-btn">
+            <input type="file" id="editor-photo-input" accept="image/*" multiple hidden />
+            + Upload Photos from Phone Gallery
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="editor-name">Product Name *</label>
+          <input type="text" id="editor-name" required placeholder="e.g. Tailored Linen Trench" />
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="field-label" for="editor-price">Price (USD) *</label>
+            <input type="number" id="editor-price" min="1" step="0.01" required placeholder="420" />
+          </div>
+          <div class="form-group">
+            <label class="field-label" for="editor-category">Category</label>
+            <select id="editor-category"></select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label" for="editor-description">Description &amp; Fabric Details</label>
+          <textarea id="editor-description" rows="3" placeholder="Describe silhouette, craftsmanship, and fabric…"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">Available Colors</label>
+          <div id="editor-colors-chips" class="chip-wrap"></div>
+          <div class="inline-add">
+            <input type="text" id="custom-color-input" placeholder="Add custom color (e.g. Pearl White)" />
+            <button type="button" class="btn-outline" onclick="window.swrApp.addCustomColor()">Add</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="field-label">Available Sizes</label>
+          <div id="editor-sizes-chips" class="chip-wrap"></div>
+          <div class="inline-add">
+            <input type="text" id="custom-size-input" placeholder="Add custom size (e.g. EU 38)" />
+            <button type="button" class="btn-outline" onclick="window.swrApp.addCustomSize()">Add</button>
+          </div>
+        </div>
+
+        <div class="availability-toggle-card">
+          <div>
+            <strong id="editor-avail-title">Status: Available in Store</strong>
+            <p id="editor-avail-sub">Customers can view and add this piece to their bag</p>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="editor-available" checked />
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <div class="editor-actions">
+          <button type="button" class="btn-outline" onclick="window.swrApp.closeEditor()">Cancel</button>
+          <button type="submit" class="btn-primary" id="editor-submit-btn">Save to Store</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CHECKOUT MODAL -->
+  <div id="checkout-modal" class="modal-backdrop" hidden>
+    <div class="modal-sheet small-sheet" role="dialog" aria-modal="true" aria-labelledby="checkout-heading">
+      <div class="editor-topbar">
+        <div>
+          <h2 id="checkout-heading">Confirm Boutique Order</h2>
+          <span class="brand-micro" id="checkout-total-label">STYLE WITH RAYAN</span>
+        </div>
+        <button class="modal-close inline-close" onclick="window.swrApp.closeCheckout()" aria-label="Close checkout">&times;</button>
+      </div>
+      <form id="checkout-form" class="editor-form">
+        <div class="form-group">
+          <label class="field-label" for="checkout-name">Client Full Name *</label>
+          <input type="text" id="checkout-name" required placeholder="Your full name" />
+        </div>
+        <div class="form-group">
+          <label class="field-label" for="checkout-address">Delivery Address &amp; Notes *</label>
+          <textarea id="checkout-address" rows="3" required placeholder="Street address, city, delivery notes…"></textarea>
+        </div>
+        <button type="submit" class="btn-primary full-width">Place Order</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
